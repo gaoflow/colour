@@ -107,19 +107,19 @@ class TestYrg_to_LMS:
         np.testing.assert_allclose(
             Yrg_to_LMS(np.array([0.13137801, 0.49037644, 0.37777391])),
             np.array([0.15639195, 0.06741689, 0.03281398]),
-            atol=1e-4,
+            atol=TOLERANCE_ABSOLUTE_TESTS,
         )
 
         np.testing.assert_allclose(
             Yrg_to_LMS(np.array([0.23840767, 0.20110504, 0.69668437])),
             np.array([0.23145723, 0.22601133, 0.05033211]),
-            atol=1e-4,
+            atol=TOLERANCE_ABSOLUTE_TESTS,
         )
 
         np.testing.assert_allclose(
             Yrg_to_LMS(np.array([1.05911888, 0.22010094, 0.53660290])),
             np.array([1.07423297, 0.91295620, 0.61375713]),
-            atol=1e-4,
+            atol=TOLERANCE_ABSOLUTE_TESTS,
         )
 
     def test_n_dimensional_Yrg_to_LMS(self) -> None:
@@ -248,19 +248,19 @@ class TestYrg_to_XYZ:
         np.testing.assert_allclose(
             Yrg_to_XYZ(np.array([0.13137801, 0.49037645, 0.37777388])),
             np.array([0.20654008, 0.12197225, 0.05136952]),
-            atol=1e-4,
+            atol=TOLERANCE_ABSOLUTE_TESTS,
         )
 
         np.testing.assert_allclose(
             Yrg_to_XYZ(np.array([0.23840767, 0.20110503, 0.69668437])),
             np.array([0.14222010, 0.23042768, 0.10495772]),
-            atol=2e-4,
+            atol=TOLERANCE_ABSOLUTE_TESTS,
         )
 
         np.testing.assert_allclose(
             Yrg_to_XYZ(np.array([1.05911888, 0.22010094, 0.53660290])),
             np.array([0.96907232, 1.00000000, 1.12179215]),
-            atol=2e-4,
+            atol=TOLERANCE_ABSOLUTE_TESTS,
         )
 
     def test_n_dimensional_Yrg_to_XYZ(self) -> None:
@@ -295,7 +295,7 @@ class TestYrg_to_XYZ:
                 np.testing.assert_allclose(
                     Yrg_to_XYZ(Yrg * factor),
                     XYZ * factor,
-                    atol=1e-4,
+                    atol=TOLERANCE_ABSOLUTE_TESTS,
                 )
 
     @ignore_numpy_errors

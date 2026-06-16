@@ -160,13 +160,16 @@ def Yrg_to_LMS(Yrg: Domain1) -> Range1:
     >>> import numpy as np
     >>> Yrg = np.array([0.13137801, 0.49037644, 0.37777391])
     >>> Yrg_to_LMS(Yrg)  # doctest: +ELLIPSIS
-    array([0.1563929..., 0.0674150..., 0.0328213...])
+    array([0.1563919..., 0.0674168..., 0.0328139...])
     """
 
     Y, r, g = tsplit(to_domain_1(Yrg))
 
-    l = 0.95 * r + 0.38 * g  # noqa: E741
-    m = 0.02 * r + 0.59 * g + 0.03
+    # ``l`` and ``m`` are recovered with the exact inverse of the ``rg``
+    # chromaticity transform in :func:`LMS_to_Yrg`; the previously rounded
+    # coefficients broke the round-trip by about 1e-4.
+    l = 0.9500108304 * r + 0.3800153904 * g + 0.0000005701  # noqa: E741
+    m = 0.0200153603 * r + 0.5900108003 * g + 0.0300023400
     a = Y / (0.68990272 * l + 0.34832189 * m)
     L = l * a
     M = m * a
@@ -261,7 +264,7 @@ def Yrg_to_XYZ(Yrg: Domain1) -> Range1:
     >>> import numpy as np
     >>> Yrg = np.array([0.13137801, 0.49037645, 0.37777388])
     >>> Yrg_to_XYZ(Yrg)  # doctest: +ELLIPSIS
-    array([0.2065468..., 0.1219717..., 0.0513819...])
+    array([0.2065400..., 0.1219722..., 0.0513695...])
     """
 
     return vecmul(MATRIX_LMS_TO_XYZ_KIRK2019, Yrg_to_LMS(Yrg))
