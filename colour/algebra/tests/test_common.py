@@ -304,6 +304,15 @@ class TestSpow:
         with spow_enable(False):
             np.testing.assert_equal(spow(-2, 0.15), np.nan)
 
+        # NaN input must propagate to NaN output (not silently become 0).
+        np.testing.assert_equal(spow(np.nan, 2.2), np.nan)
+        np.testing.assert_equal(spow(np.nan, 0.0), np.nan)
+        np.testing.assert_equal(spow(np.nan, -1.0), np.nan)
+
+        # Zero with a negative power triggers the safe-division path and must
+        # still return 0, not NaN.
+        np.testing.assert_equal(spow(0.0, -1.0), 0.0)
+
 
 class TestNormaliseVector:
     """

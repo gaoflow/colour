@@ -540,7 +540,9 @@ def spow(a: ArrayLike, p: ArrayLike) -> DTypeFloat | NDArrayFloat:
 
     a_p = np.sign(a) * np.abs(a) ** p
 
-    return as_float(0 if a_p.ndim == 0 and np.isnan(a_p) else a_p)
+    return as_float(
+        0 if a_p.ndim == 0 and np.isnan(a_p) and not np.isnan(a) else a_p
+    )
 
 
 def normalise_vector(a: ArrayLike) -> NDArrayFloat:
