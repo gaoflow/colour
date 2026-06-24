@@ -1558,6 +1558,10 @@ class TestInterval(unittest.TestCase):
             atol=TOLERANCE_ABSOLUTE_TESTS,
         )
 
+        np.testing.assert_array_equal(interval(np.array([1.0])), np.array([]))
+
+        np.testing.assert_array_equal(interval(np.array([])), np.array([]))
+
 
 class TestIsUniform(unittest.TestCase):
     """
@@ -1571,6 +1575,10 @@ class TestIsUniform(unittest.TestCase):
         assert is_uniform(range(0, 10, 2))
 
         assert not is_uniform([1, 2, 3, 4, 6])
+
+        assert is_uniform(np.array([1.0]))
+
+        assert is_uniform(np.array([]))
 
 
 class TestInArray(unittest.TestCase):

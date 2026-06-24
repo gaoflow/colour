@@ -2297,7 +2297,9 @@ def interval(distribution: ArrayLike, unique: bool = True) -> NDArray:
 
     differences = np.abs(distribution[1:] - distribution[:-1])
 
-    if unique and np.all(differences == differences[0]):
+    if differences.size == 0:
+        interval_ = differences
+    elif unique and np.all(differences == differences[0]):
         interval_ = np.array([differences[0]])
     elif unique:
         interval_ = np.unique(differences)
@@ -2338,7 +2340,9 @@ def is_uniform(distribution: ArrayLike) -> bool:
     False
     """
 
-    return bool(interval(distribution).size == 1)
+    interval_ = interval(distribution)
+
+    return bool(interval_.size == 0 or interval_.size == 1)
 
 
 def in_array(a: ArrayLike, b: ArrayLike, tolerance: Real = EPSILON) -> NDArray:
