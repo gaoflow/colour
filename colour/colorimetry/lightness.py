@@ -321,9 +321,7 @@ def lightness_CIE1976(Y: Domain100, Y_n: ArrayLike | None = None) -> Range100:
     """
 
     Y = to_domain_100(Y)
-    Y_n = to_domain_100(
-        optional(Y_n, 100 if get_domain_range_scale() == "reference" else 1)
-    )
+    Y_n = to_domain_100(optional(Y_n, 1 if get_domain_range_scale() == "1" else 100))
 
     L_star = 116 * intermediate_lightness_function_CIE1976(Y, Y_n) - 16
 

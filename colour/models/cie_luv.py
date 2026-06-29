@@ -330,9 +330,7 @@ def uv_to_Luv(
     """
 
     u, v = tsplit(uv)
-    L = to_domain_100(
-        optional(L, 100 if get_domain_range_scale() == "reference" else 1)
-    )
+    L = to_domain_100(optional(L, 1 if get_domain_range_scale() == "1" else 100))
 
     _X_r, Y_r, _Z_r = tsplit(xyY_to_XYZ(xy_to_xyY(illuminant)))
 

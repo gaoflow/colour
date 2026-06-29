@@ -389,6 +389,27 @@ class TestLuminanceCIE1976:
                     atol=TOLERANCE_ABSOLUTE_TESTS,
                 )
 
+    def test_domain_range_scale_luminance_CIE1976_default_Y_n(self) -> None:
+        """
+        Test :func:`colour.colorimetry.luminance.luminance_CIE1976`
+        definition domain and range scale support when the reference white
+        *luminance* :math:`Y_n` is left to its default.
+
+        Regression: under the ``"100"`` scale the default :math:`Y_n` was
+        ``1`` instead of ``100``, distorting the computed *luminance*.
+        """
+
+        Y = luminance_CIE1976(41.527875844653451)
+
+        d_r = (("reference", 1), ("1", 0.01), ("100", 1))
+        for scale, factor in d_r:
+            with domain_range_scale(scale):
+                np.testing.assert_allclose(
+                    luminance_CIE1976(41.527875844653451 * factor),
+                    Y * factor,
+                    atol=TOLERANCE_ABSOLUTE_TESTS,
+                )
+
     @ignore_numpy_errors
     def test_nan_luminance_CIE1976(self) -> None:
         """

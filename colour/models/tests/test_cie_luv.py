@@ -476,6 +476,29 @@ class Testuv_to_Luv:
                     atol=TOLERANCE_ABSOLUTE_TESTS,
                 )
 
+    def test_domain_range_scale_uv_to_Luv_default_L(self) -> None:
+        """
+        Test :func:`colour.models.cie_luv.uv_to_Luv` definition domain and
+        range scale support when the *Lightness* :math:`L` is left to its
+        default.
+
+        Regression: under the ``"100"`` scale the default :math:`L` was ``1``
+        instead of ``100``, distorting the computed *CIE Luv* values.
+        """
+
+        uv = np.array([0.37720213, 0.50120264])
+        illuminant = np.array([0.31270, 0.32900])
+        Luv = uv_to_Luv(uv, illuminant)
+
+        d_r = (("reference", 1), ("1", 0.01), ("100", 1))
+        for scale, factor in d_r:
+            with domain_range_scale(scale):
+                np.testing.assert_allclose(
+                    uv_to_Luv(uv, illuminant),
+                    Luv * factor,
+                    atol=TOLERANCE_ABSOLUTE_TESTS,
+                )
+
     @ignore_numpy_errors
     def test_nan_uv_to_Luv(self) -> None:
         """Test :func:`colour.models.cie_luv.uv_to_Luv` definition nan support."""

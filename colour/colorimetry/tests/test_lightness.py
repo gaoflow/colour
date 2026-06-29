@@ -389,6 +389,27 @@ class TestLightnessCIE1976:
                     atol=TOLERANCE_ABSOLUTE_TESTS,
                 )
 
+    def test_domain_range_scale_lightness_CIE1976_default_Y_n(self) -> None:
+        """
+        Test :func:`colour.colorimetry.lightness.lightness_CIE1976`
+        definition domain and range scale support when the reference white
+        *luminance* :math:`Y_n` is left to its default.
+
+        Regression: under the ``"100"`` scale the default :math:`Y_n` was
+        ``1`` instead of ``100``, inflating the computed *Lightness*.
+        """
+
+        L_star = lightness_CIE1976(12.19722535)
+
+        d_r = (("reference", 1), ("1", 0.01), ("100", 1))
+        for scale, factor in d_r:
+            with domain_range_scale(scale):
+                np.testing.assert_allclose(
+                    lightness_CIE1976(12.19722535 * factor),
+                    L_star * factor,
+                    atol=TOLERANCE_ABSOLUTE_TESTS,
+                )
+
     @ignore_numpy_errors
     def test_nan_lightness_CIE1976(self) -> None:
         """

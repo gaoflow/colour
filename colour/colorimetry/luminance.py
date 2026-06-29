@@ -324,9 +324,7 @@ def luminance_CIE1976(L_star: Domain100, Y_n: ArrayLike | None = None) -> Range1
     """
 
     L_star = to_domain_100(L_star)
-    Y_n = to_domain_100(
-        optional(Y_n, 100 if get_domain_range_scale() == "reference" else 1)
-    )
+    Y_n = to_domain_100(optional(Y_n, 1 if get_domain_range_scale() == "1" else 100))
 
     f_Y_Y_n = (L_star + 16) / 116
 
