@@ -899,6 +899,31 @@ YCoCg Colour Encoding
     RGB_to_YCoCg
     YCoCg_to_RGB
 
+YCgCo-R Colour Encoding
+^^^^^^^^^^^^^^^^^^^^^^^
+
+``colour``
+
+.. currentmodule:: colour
+
+.. autosummary::
+    :toctree: generated/
+
+    RGB_to_YCgCo_R
+    YCgCo_R_to_RGB
+
+Ancillary Objects
+~~~~~~~~~~~~~~~~~
+
+``colour.models``
+
+.. currentmodule:: colour.models
+
+.. autosummary::
+    :toctree: generated/
+
+    YCGCO_R_METHODS
+
 :math:`IC_TC_P` Colour Encoding
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 

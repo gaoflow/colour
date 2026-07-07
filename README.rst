@@ -1375,6 +1375,19 @@ YCoCg Colour Encoding
 
     [ 0.5625  0.375   0.1875]
 
+YCgCo-R Reversible Colour Encoding
+**********************************
+
+.. code-block:: python
+
+    import colour
+
+    colour.RGB_to_YCgCo_R([200, 100, 50])
+
+.. code-block:: text
+
+    [112 231 406]
+
 ICtCp Colour Encoding
 *********************
 
